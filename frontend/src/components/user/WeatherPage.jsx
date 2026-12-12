@@ -137,17 +137,38 @@ const WeatherPage = () => {
                     <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Updated for the selected location</p>
                   </div>
                   <div className="md:text-right">
-                    <p className="text-6xl sm:text-7xl font-bold tracking-tight text-gray-900 dark:text-white">
-                      {Math.round(temperature)}<span className="text-3xl align-top">&deg;C</span>
-                    </p>
+                    <div className="inline-flex items-center gap-3">
+                      <svg className="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 14.5V5a3 3 0 116 0v9.5a5 5 0 11-6 0zM12 7v7" />
+                      </svg>
+                      <p className="text-6xl sm:text-7xl font-bold tracking-tight text-gray-900 dark:text-white">
+                        {Math.round(temperature)}<span className="text-3xl align-top">&deg;C</span>
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-px border bg-gray-200 dark:bg-gray-700 border-gray-200 dark:border-gray-700">
-                  <WeatherMetric label="Feels like" value={`${Math.round(currentWeather.main.feels_like)}°C`} />
-                  <WeatherMetric label="Humidity" value={`${currentWeather.main.humidity}%`} />
-                  <WeatherMetric label="Wind" value={`${Math.round(currentWeather.wind?.speed || 0)} m/s`} />
-                  <WeatherMetric label="Pressure" value={`${currentWeather.main.pressure} hPa`} />
+                  <WeatherMetric
+                    label="Feels like"
+                    value={`${Math.round(currentWeather.main.feels_like)}°C`}
+                    icon="temperature"
+                  />
+                  <WeatherMetric
+                    label="Humidity"
+                    value={`${currentWeather.main.humidity}%`}
+                    icon="humidity"
+                  />
+                  <WeatherMetric
+                    label="Wind"
+                    value={`${Math.round(currentWeather.wind?.speed || 0)} m/s`}
+                    icon="wind"
+                  />
+                  <WeatherMetric
+                    label="Pressure"
+                    value={`${currentWeather.main.pressure} hPa`}
+                    icon="pressure"
+                  />
                 </div>
 
                 {forecast.length > 0 && (
@@ -163,7 +184,12 @@ const WeatherPage = () => {
                             {new Date(item.dt_txt).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}
                           </p>
                           <p className="mt-1 text-xs capitalize text-gray-500 dark:text-gray-400">{item.weather?.[0]?.description}</p>
-                          <p className="mt-3 text-3xl font-bold text-gray-900 dark:text-white">{Math.round(item.main.temp)}&deg;C</p>
+                          <div className="mt-3 flex items-center gap-2">
+                            <svg className="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M9 14.5V5a3 3 0 116 0v9.5a5 5 0 11-6 0zM12 7v7" />
+                            </svg>
+                            <p className="text-3xl font-bold text-gray-900 dark:text-white">{Math.round(item.main.temp)}&deg;C</p>
+                          </div>
                         </article>
                       ))}
                     </div>
@@ -185,11 +211,33 @@ const WeatherPage = () => {
   );
 };
 
-const WeatherMetric = ({ label, value }) => (
-  <div className="bg-white dark:bg-gray-900 p-4">
-    <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</p>
-    <p className="mt-1 text-base font-bold text-gray-900 dark:text-white">{value}</p>
-  </div>
-);
+const WeatherMetric = ({ label, value, icon }) => {
+  const icons = {
+    temperature: (
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 14.5V5a3 3 0 116 0v9.5a5 5 0 11-6 0zM12 7v7" />
+    ),
+    humidity: (
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 2.5S5.5 9.5 5.5 14a6.5 6.5 0 0013 0C18.5 9.5 12 2.5 12 2.5zM9 15a3 3 0 003 3" />
+    ),
+    wind: (
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h7" />
+    ),
+    pressure: (
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 3v6l4 2" />
+    ),
+  };
+
+  return (
+    <div className="bg-white dark:bg-gray-900 p-4">
+      <div className="flex items-center gap-2">
+        <svg className="w-5 h-5 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
+          {icons[icon]}
+        </svg>
+        <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</p>
+      </div>
+      <p className="mt-2 text-base font-bold text-gray-900 dark:text-white">{value}</p>
+    </div>
+  );
+};
 
 export default WeatherPage;
