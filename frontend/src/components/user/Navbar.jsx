@@ -41,7 +41,7 @@ const Navbar = () => {
           <div className="logo flex items-center text-2xl font-bold text-white">
             <span className="text-3xl mr-2">🌐</span>
             <span className="logo-font tracking-tight">News</span>
-            <span className="logo-font text-purple-400 ml-1">Alpha</span>
+            <span className="logo-font text-accent ml-1">Alpha</span>
           </div>
 
           <button
@@ -55,12 +55,12 @@ const Navbar = () => {
         {/* Desktop Menu */}
       <ul className="hidden sm:flex flex-row space-x-6 text-sm sm:text-base font-medium text-gray-200 items-center">
 
-          <li><Link to="/user/dashboard" className="hover:text-purple-400 underline-offset-4 hover:underline transition-all">Home</Link></li>
-          <li><Link to="/user/dashboard/weatherModal" className="hover:text-purple-400 underline-offset-4 hover:underline transition-all">Weather</Link></li>
+          <li><Link to="/user/dashboard" className="hover:text-accent underline-offset-4 hover:underline transition-all">Home</Link></li>
+          <li><Link to="/user/dashboard/weatherModal" className="hover:text-accent underline-offset-4 hover:underline transition-all">Weather</Link></li>
 
           {/* Local News Dropdown */}
           <li className="relative group">
-            <button className="hover:text-purple-400 flex items-center">
+            <button className="hover:text-accent flex items-center">
               Local News
               <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
@@ -78,7 +78,7 @@ const Navbar = () => {
 
           {/* Categories Dropdown with hover delay */}
           <li className="relative" onMouseEnter={() => setShowCategories(true)} onMouseLeave={() => setTimeout(() => setShowCategories(false), 200)}>
-            <button className="hover:text-purple-400 flex items-center">
+            <button className="hover:text-accent flex items-center">
               Categories
               <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
@@ -115,16 +115,16 @@ const Navbar = () => {
             </div>
           </li>
 
-          <li><Link to="/user/dashboard/review" className="hover:text-purple-400 underline-offset-4 hover:underline transition-all">Review</Link></li>
+          <li><Link to="/user/dashboard/review" className="hover:text-accent underline-offset-4 hover:underline transition-all">Review</Link></li>
 
           <li>
-            <Link to="/user/dashboard/subscriptionpage" className="bg-purple-700 text-white py-1.5 px-5 rounded-full font-semibold hover:bg-purple-800 transition-all">
+            <Link to="/user/dashboard/subscriptionpage" className="bg-accent text-white py-1.5 px-5 rounded-sm font-semibold hover:bg-accent-dark transition-all">
               Subscribe
             </Link>
           </li>
 
           <li>
-            <button onClick={toggleTheme} className="text-gray-300 hover:text-purple-400 transition-all text-xl px-2" title="Toggle theme">
+            <button onClick={toggleTheme} className="text-gray-300 hover:text-accent transition-all text-xl px-2" title="Toggle theme">
               {darkMode ? <i className="fas fa-sun"></i> : <i className="fas fa-moon"></i>}
             </button>
           </li>
@@ -149,16 +149,16 @@ const Navbar = () => {
           </button>
 
           <ul className="flex flex-col space-y-4 mt-10 text-gray-100 text-base font-semibold">
-            <li><Link to="/user/dashboard" className="hover:text-purple-400">Home</Link></li>
-            <li><Link to="/user/dashboard/weatherModal" className="hover:text-purple-400">Weather</Link></li>
+            <li><Link to="/user/dashboard" className="hover:text-accent">Home</Link></li>
+            <li><Link to="/user/dashboard/weatherModal" className="hover:text-accent">Weather</Link></li>
 
             {/* Local News */}
             <li>
               <details className="group">
-                <summary className="cursor-pointer hover:text-purple-400">Local News</summary>
+                <summary className="cursor-pointer hover:text-accent">Local News</summary>
                 <div className="ml-4 mt-2 space-y-1 text-sm">
                   {states.map(state => (
-                    <Link key={state} to={`/user/dashboard/categorynewspage?state=${encodeURIComponent(state)}`} className="block hover:text-purple-400">
+                    <Link key={state} to={`/user/dashboard/categorynewspage?state=${encodeURIComponent(state)}`} className="block hover:text-accent">
                       {state}
                     </Link>
                   ))}
@@ -169,10 +169,10 @@ const Navbar = () => {
             {/* Categories */}
             <li>
               <details className="group">
-                <summary className="cursor-pointer hover:text-purple-400">Categories</summary>
+                <summary className="cursor-pointer hover:text-accent">Categories</summary>
                 <div className="ml-4 mt-2 space-y-1 text-sm">
                   {categories.map(cat => (
-                    <Link key={cat} to={`/user/dashboard/categorynewspage?category=${encodeURIComponent(cat)}`} className="block hover:text-purple-400">
+                    <Link key={cat} to={`/user/dashboard/categorynewspage?category=${encodeURIComponent(cat)}`} className="block hover:text-accent">
                       {cat}
                     </Link>
                   ))}
@@ -199,16 +199,16 @@ const Navbar = () => {
               </div>
             </li>
 
-            <li><Link to="/user/dashboard/review" className="hover:text-purple-400">Review</Link></li>
+            <li><Link to="/user/dashboard/review" className="hover:text-accent">Review</Link></li>
 
             <li>
-              <Link to="/user/dashboard/subscriptionpage" className="bg-purple-600 text-white py-2 px-4 rounded hover:bg-purple-700 transition">
+              <Link to="/user/dashboard/subscriptionpage" className="bg-accent text-white py-2 px-4 rounded-sm hover:bg-accent-dark transition">
                 Subscribe
               </Link>
             </li>
 
             <li>
-              <button onClick={toggleTheme} className="text-gray-300 hover:text-purple-400">
+              <button onClick={toggleTheme} className="text-gray-300 hover:text-accent">
                 {darkMode ? <i className="fas fa-sun"></i> : <i className="fas fa-moon"></i>}
               </button>
             </li>
