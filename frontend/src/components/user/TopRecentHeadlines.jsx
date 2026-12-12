@@ -138,11 +138,11 @@ const RecentHeadlines = ({ hideTitle, hideViewAll }) => {
         <div className={`relative mt-3 pt-3 border-t ${darkMode ? 'border-gray-700' : 'border-gray-200'}`}>
           <Link
             to="/user/dashboard/all-headlines"
-            className="bg-accent hover:bg-accent-dark group/btn flex items-center justify-center gap-2 w-full px-4 py-2 font-bold text-sm rounded-sm transition-colors duration-200 text-white"
+            className={`group flex items-center justify-between w-full px-3 py-2.5 border-l-4 border-l-accent border-y border-r transition-colors duration-200 ${darkMode ? 'bg-gray-900 border-gray-700 text-gray-200 hover:bg-gray-800' : 'bg-white border-gray-200 text-gray-800 hover:bg-gray-50'}`}
           >
-            <span className="relative z-10">View All Recent Headlines</span>
+            <span className="text-sm font-semibold">View All Recent Headlines</span>
             <svg 
-              className="relative z-10 w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform duration-300" 
+              className="w-4 h-4 text-accent transform group-hover:translate-x-1 transition-transform duration-200"
               fill="none" 
               stroke="currentColor" 
               viewBox="0 0 24 24"
