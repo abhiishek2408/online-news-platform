@@ -106,7 +106,7 @@ const LatestNews = () => {
           newsList.map((news, index) => (
             <div
               key={news._id}
-              className={`group relative p-3 border flex flex-col sm:flex-row items-start gap-3 transition-colors duration-200 ${darkMode ? 'border-gray-700 bg-gray-900 hover:bg-gray-800' : 'border-gray-200 bg-white hover:bg-gray-50'}`}
+              className={`group relative p-3 border border-r-0 flex flex-col sm:flex-row items-start gap-3 transition-colors duration-200 ${darkMode ? 'border-gray-700 bg-gray-900 hover:bg-gray-800' : 'border-gray-200 bg-white hover:bg-gray-50'}`}
             >
               {/* Image */}
               <Link
