@@ -39,7 +39,9 @@ const Navbar = () => {
         {/* Logo and Hamburger */}
         <div className="flex justify-between items-center w-full sm:w-auto">
           <div className="logo flex items-center text-2xl font-bold text-white">
-            <span className="text-3xl mr-2">🌐</span>
+            <svg className="w-7 h-7 mr-2 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.21 0 4-4.03 4-9s-1.79-9-4-9-4 4.03-4 9 1.79 9 4 9zM3.6 9h16.8M3.6 15h16.8" />
+            </svg>
             <span className="logo-font tracking-tight">News</span>
             <span className="logo-font text-accent ml-1">Alpha</span>
           </div>
@@ -66,7 +68,7 @@ const Navbar = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div className="dropdown absolute z-20 bg-gray-900 border border-gray-700 rounded-md grid grid-cols-2 gap-y-1 gap-x-6 p-3 mt-2 min-w-[400px] max-h-[400px] overflow-y-auto hidden group-hover:grid group-focus-within:grid sm:left-1/2 sm:-translate-x-1/2 shadow-lg">
+            <div className="dropdown absolute z-20 bg-gray-900 border border-gray-700 rounded-sm grid grid-cols-2 gap-y-1 gap-x-6 p-3 mt-2 min-w-[400px] max-h-[400px] overflow-y-auto hidden group-hover:grid group-focus-within:grid sm:left-1/2 sm:-translate-x-1/2">
               {states.map((state) => (
                 <Link key={state} to={`/user/dashboard/categorynewspage?state=${encodeURIComponent(state)}`}
                   className="px-3 py-1.5 hover:bg-gray-800 text-sm rounded-md transition-all">
@@ -85,7 +87,7 @@ const Navbar = () => {
               </svg>
             </button>
             {showCategories && (
-              <div className="dropdown bg-gray-900 border border-gray-700 rounded-md absolute z-20 top-full mt-2 min-w-[200px] shadow-lg">
+              <div className="dropdown bg-gray-900 border border-gray-700 rounded-sm absolute z-20 top-full mt-2 min-w-[200px]">
                 {categories.map((cat) => (
                   <Link key={cat} to={`/user/dashboard/categorynewspage?category=${encodeURIComponent(cat)}`}
                     className="block px-4 py-2 hover:bg-gray-800 text-sm rounded-md transition-all">
