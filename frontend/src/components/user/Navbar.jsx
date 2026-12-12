@@ -1,20 +1,62 @@
-import React, { useContext, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useContext, useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ThemeContext } from './Context/ThemeContext';
 import { SearchContext } from './Context/SearchContext';
 import './Navbar.css';
+
+const routePrefetchers = {
+  '/user/dashboard': () => import('./HomePage'),
+  '/user/dashboard/weatherModal': () => import('./WeatherPage'),
+  '/user/dashboard/categorynewspage': () => import('./CategoryNewsPage'),
+  '/user/dashboard/review': () => import('./ReviewForm'),
+  '/user/dashboard/subscriptionpage': () => import('./SubscriptionPage'),
+};
+
+const prefetchedRoutes = new Set();
+
+const prefetchRoute = (to) => {
+  const path = to.split('?')[0];
+  const loader = routePrefetchers[path];
+  if (!loader || prefetchedRoutes.has(path)) return;
+
+  prefetchedRoutes.add(path);
+  loader().catch((error) => {
+    prefetchedRoutes.delete(path);
+    console.warn(`Unable to prefetch ${path}`, error);
+  });
+};
+
+const NavLink = ({ to, children, className, onNavigate }) => (
+  <Link
+    to={to}
+    className={className}
+    onPointerEnter={() => prefetchRoute(to)}
+    onFocus={() => prefetchRoute(to)}
+    onClick={(event) => onNavigate?.(event)}
+  >
+    {children}
+  </Link>
+);
 
 const Navbar = () => {
   const { darkMode, toggleTheme } = useContext(ThemeContext);
   const { keyword, setKeyword, handleSearch } = useContext(SearchContext);
   const [showMenu, setShowMenu] = useState(false);
   const [showCategories, setShowCategories] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setShowMenu(false);
+    setShowCategories(false);
+  }, [location.pathname, location.search]);
 
   const handleKeyPress = (e) => {
     if (e.key === 'Enter') {
       handleSearch();
     }
   };
+
+  const closeMenu = () => setShowMenu(false);
 
   const states = [
     "Bihar", "Chhattisgarh", "Delhi", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu Kashmir", "Jharkhand",
@@ -57,8 +99,8 @@ const Navbar = () => {
         {/* Desktop Menu */}
       <ul className="hidden sm:flex flex-row space-x-6 text-sm sm:text-base font-medium text-gray-200 items-center">
 
-          <li><Link to="/user/dashboard" className="hover:text-accent underline-offset-4 hover:underline transition-all">Home</Link></li>
-          <li><Link to="/user/dashboard/weatherModal" className="hover:text-accent underline-offset-4 hover:underline transition-all">Weather</Link></li>
+          <li><NavLink to="/user/dashboard" onNavigate={closeMenu} className="hover:text-accent underline-offset-4 hover:underline transition-all">Home</NavLink></li>
+          <li><NavLink to="/user/dashboard/weatherModal" onNavigate={closeMenu} className="hover:text-accent underline-offset-4 hover:underline transition-all">Weather</NavLink></li>
 
           {/* Local News Dropdown */}
           <li className="relative group">
@@ -70,16 +112,16 @@ const Navbar = () => {
             </button>
             <div className="dropdown absolute z-20 bg-gray-900 border border-gray-700 rounded-sm grid grid-cols-2 gap-y-1 gap-x-6 p-3 mt-2 min-w-[400px] max-h-[400px] overflow-y-auto hidden group-hover:grid group-focus-within:grid sm:left-1/2 sm:-translate-x-1/2">
               {states.map((state) => (
-                <Link key={state} to={`/user/dashboard/categorynewspage?state=${encodeURIComponent(state)}`}
-                  className="px-3 py-1.5 hover:bg-gray-800 text-sm rounded-md transition-all">
+                <NavLink key={state} to={`/user/dashboard/categorynewspage?state=${encodeURIComponent(state)}`} onNavigate={closeMenu}
+                  className="block px-3 py-1.5 hover:bg-gray-800 text-sm rounded-md transition-all">
                   {state}
-                </Link>
+                </NavLink>
               ))}
             </div>
           </li>
 
           {/* Categories Dropdown with hover delay */}
-          <li className="relative" onMouseEnter={() => setShowCategories(true)} onMouseLeave={() => setTimeout(() => setShowCategories(false), 200)}>
+          <li className="relative" onMouseEnter={() => setShowCategories(true)} onMouseLeave={() => setShowCategories(false)}>
             <button className="hover:text-accent flex items-center">
               Categories
               <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,10 +131,10 @@ const Navbar = () => {
             {showCategories && (
               <div className="dropdown bg-gray-900 border border-gray-700 rounded-sm absolute z-20 top-full mt-2 min-w-[200px]">
                 {categories.map((cat) => (
-                  <Link key={cat} to={`/user/dashboard/categorynewspage?category=${encodeURIComponent(cat)}`}
+                  <NavLink key={cat} to={`/user/dashboard/categorynewspage?category=${encodeURIComponent(cat)}`} onNavigate={closeMenu}
                     className="block px-4 py-2 hover:bg-gray-800 text-sm rounded-md transition-all">
                     {cat}
-                  </Link>
+                  </NavLink>
                 ))}
               </div>
             )}
@@ -117,12 +159,12 @@ const Navbar = () => {
             </div>
           </li>
 
-          <li><Link to="/user/dashboard/review" className="hover:text-accent underline-offset-4 hover:underline transition-all">Review</Link></li>
+          <li><NavLink to="/user/dashboard/review" onNavigate={closeMenu} className="hover:text-accent underline-offset-4 hover:underline transition-all">Review</NavLink></li>
 
           <li>
-            <Link to="/user/dashboard/subscriptionpage" className="bg-accent text-white py-1.5 px-5 rounded-sm font-semibold hover:bg-accent-dark transition-all">
+            <NavLink to="/user/dashboard/subscriptionpage" onNavigate={closeMenu} className="bg-accent text-white py-1.5 px-5 rounded-sm font-semibold hover:bg-accent-dark transition-all">
               Subscribe
-            </Link>
+            </NavLink>
           </li>
 
           <li>
@@ -151,8 +193,8 @@ const Navbar = () => {
           </button>
 
           <ul className="flex flex-col space-y-4 mt-10 text-gray-100 text-base font-semibold">
-            <li><Link to="/user/dashboard" className="hover:text-accent">Home</Link></li>
-            <li><Link to="/user/dashboard/weatherModal" className="hover:text-accent">Weather</Link></li>
+            <li><NavLink to="/user/dashboard" onNavigate={closeMenu} className="hover:text-accent">Home</NavLink></li>
+            <li><NavLink to="/user/dashboard/weatherModal" onNavigate={closeMenu} className="hover:text-accent">Weather</NavLink></li>
 
             {/* Local News */}
             <li>
@@ -160,9 +202,9 @@ const Navbar = () => {
                 <summary className="cursor-pointer hover:text-accent">Local News</summary>
                 <div className="ml-4 mt-2 space-y-1 text-sm">
                   {states.map(state => (
-                    <Link key={state} to={`/user/dashboard/categorynewspage?state=${encodeURIComponent(state)}`} className="block hover:text-accent">
+                    <NavLink key={state} to={`/user/dashboard/categorynewspage?state=${encodeURIComponent(state)}`} onNavigate={closeMenu} className="block hover:text-accent">
                       {state}
-                    </Link>
+                    </NavLink>
                   ))}
                 </div>
               </details>
@@ -174,9 +216,9 @@ const Navbar = () => {
                 <summary className="cursor-pointer hover:text-accent">Categories</summary>
                 <div className="ml-4 mt-2 space-y-1 text-sm">
                   {categories.map(cat => (
-                    <Link key={cat} to={`/user/dashboard/categorynewspage?category=${encodeURIComponent(cat)}`} className="block hover:text-accent">
+                    <NavLink key={cat} to={`/user/dashboard/categorynewspage?category=${encodeURIComponent(cat)}`} onNavigate={closeMenu} className="block hover:text-accent">
                       {cat}
-                    </Link>
+                    </NavLink>
                   ))}
                 </div>
               </details>
@@ -201,12 +243,12 @@ const Navbar = () => {
               </div>
             </li>
 
-            <li><Link to="/user/dashboard/review" className="hover:text-accent">Review</Link></li>
+            <li><NavLink to="/user/dashboard/review" onNavigate={closeMenu} className="hover:text-accent">Review</NavLink></li>
 
             <li>
-              <Link to="/user/dashboard/subscriptionpage" className="bg-accent text-white py-2 px-4 rounded-sm hover:bg-accent-dark transition">
+              <NavLink to="/user/dashboard/subscriptionpage" onNavigate={closeMenu} className="bg-accent text-white py-2 px-4 rounded-sm hover:bg-accent-dark transition">
                 Subscribe
-              </Link>
+              </NavLink>
             </li>
 
             <li>
