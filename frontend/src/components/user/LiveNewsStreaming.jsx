@@ -6,6 +6,7 @@ const LiveNewsStreaming = () => {
   const [breakingNews, setBreakingNews] = useState([]);
   const [currentTime, setCurrentTime] = useState('');
   const [loading, setLoading] = useState(true);
+  const pausedRef = useRef(false);
 
   // ⏰ Clock logic
   useEffect(() => {
@@ -37,22 +38,41 @@ const LiveNewsStreaming = () => {
     fetchBreakingNews();
   }, []);
 
-  // 🔁 Auto-scroll breaking news
   const breakingNewsRef = useRef(null);
   useEffect(() => {
-    if (!loading && breakingNews.length > 0 && breakingNewsRef.current) {
-      const el = breakingNewsRef.current;
-      const step = 1; // pixels per tick
-      const interval = setInterval(() => {
-        if (el.scrollTop + el.clientHeight >= el.scrollHeight) {
-          el.scrollTop = 0; // loop back to top
+    if (loading || breakingNews.length < 2 || !breakingNewsRef.current) return undefined;
+
+    const list = breakingNewsRef.current;
+    let frameId;
+    let lastTime = 0;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) return undefined;
+
+    const scrollList = (time) => {
+      if (!lastTime) lastTime = time;
+      const elapsed = time - lastTime;
+
+      if (!pausedRef.current && elapsed >= 30) {
+        const loopPoint = list.scrollHeight / 2;
+        if (list.scrollTop >= loopPoint - 1) {
+          list.scrollTop = 0;
         } else {
-          el.scrollTop += step;
+          list.scrollTop += 1;
         }
-      }, 50); // adjust speed by changing delay or step
-      return () => clearInterval(interval);
-    }
+        lastTime = time;
+      }
+
+      frameId = requestAnimationFrame(scrollList);
+    };
+
+    frameId = requestAnimationFrame(scrollList);
+    return () => cancelAnimationFrame(frameId);
   }, [loading, breakingNews]);
+
+  const displayedUpdates = breakingNews.length > 1
+    ? [...breakingNews, ...breakingNews]
+    : breakingNews;
 
   return (
     <div className={`w-full mx-auto max-w-[1200px] mt-2 px-3 md:px-4 transition-colors duration-300 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
@@ -149,11 +169,19 @@ const LiveNewsStreaming = () => {
                   </svg>
                   <h2 className={`text-sm font-bold tracking-wide uppercase ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}>Breaking News</h2>
                 </div>
-                <ul ref={breakingNewsRef} className={`flex-1 overflow-y-auto custom-scroll space-y-2 p-4 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}> 
-                  {breakingNews.length > 0 ? (
-                    breakingNews.map((update, idx) => (
+                <ul
+                  ref={breakingNewsRef}
+                  onMouseEnter={() => { pausedRef.current = true; }}
+                  onMouseLeave={() => { pausedRef.current = false; }}
+                  onFocusCapture={() => { pausedRef.current = true; }}
+                  onBlurCapture={() => { pausedRef.current = false; }}
+                  className={`flex-1 overflow-y-auto custom-scroll space-y-2 p-4 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}
+                  aria-label="Top-to-bottom breaking news list"
+                >
+                  {displayedUpdates.length > 0 ? (
+                    displayedUpdates.map((update, idx) => (
                       <li
-                        key={idx}
+                        key={`${update._id || update.message}-${idx}`}
                         className={`relative px-3 py-2 border text-sm transition-colors duration-200 ${darkMode ? 'border-gray-700 text-gray-200 hover:bg-gray-800' : 'border-gray-200 text-gray-800 hover:bg-gray-50'}`}
                       >
                         {update.message}
