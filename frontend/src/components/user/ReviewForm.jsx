@@ -9,8 +9,7 @@ const ReviewForm = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 4000);
-    return () => clearTimeout(timer);
+    setLoading(false);
   }, []);
 
   const handleSubmit = async (e) => {
@@ -48,14 +47,17 @@ const ReviewForm = () => {
   };
 
   return (
-    <div className={`flex-col lg:flex-row justify-between w-full max-w-[1200px] mx-auto mt-5 items-stretch ${loading ? (darkMode ? 'animate-pulse bg-gray-800 p-5 rounded-xl' : 'animate-pulse bg-gray-100 p-5 rounded-xl') : (darkMode ? 'bg-gray-900 p-3' : 'bg-white p-3')}`}>
+    <div className={`flex-col lg:flex-row justify-between w-full max-w-[1200px] mx-auto mt-3 items-stretch ${loading ? (darkMode ? 'animate-pulse bg-gray-800 p-5' : 'animate-pulse bg-gray-100 p-5') : (darkMode ? 'bg-gray-900 p-3' : 'bg-white p-3')}`}>
   
       {loading ? (
-        <div className={darkMode ? "w-full h-[400px] bg-gray-700 rounded-xl" : "w-full h-[400px] bg-gray-200 rounded-xl"}></div>
+        <div className={darkMode ? "w-full h-[300px] bg-gray-700" : "w-full h-[300px] bg-gray-200"}></div>
       ) : (
-        <section className={`shadow-sm rounded-xl p-6 border w-full ${darkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'}`}>
+        <section className={`p-6 border w-full ${darkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'}`}>
           <h3 className={`text-xl font-semibold mb-4 flex items-center ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-            <i className={`fas fa-comments mr-2 ${darkMode ? 'text-purple-400' : 'text-purple-500'}`}></i> Comments
+            <svg className="w-5 h-5 mr-2 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.77 9.77 0 01-4-.84L3 21l1.84-5A7.68 7.68 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            Comments
           </h3>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -71,7 +73,7 @@ const ReviewForm = () => {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className={`w-52 px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 transition duration-150 ease-in-out ${darkMode ? 'bg-gray-800 border-gray-600 text-white' : 'border-gray-400'}`}
+                className={`w-52 px-3 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-accent ${darkMode ? 'bg-gray-800 border-gray-600 text-white' : 'border-gray-400'}`}
               />
             </div>
 
@@ -111,7 +113,7 @@ const ReviewForm = () => {
                 required
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                className={`w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 transition duration-150 ease-in-out ${darkMode ? 'bg-gray-800 border-gray-600 text-white' : 'border-gray-400'}`}
+                className={`w-full px-3 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-accent ${darkMode ? 'bg-gray-800 border-gray-600 text-white' : 'border-gray-400'}`}
               ></textarea>
             </div>
 
@@ -120,7 +122,7 @@ const ReviewForm = () => {
               <input
                 type="submit"
                 value="Submit Comment"
-                className={`bg-gradient-to-br px-6 py-2.5 rounded-lg text-base font-medium shadow-md transition-all duration-200 ease-in-out transform hover:-translate-y-0.5 hover:scale-105 cursor-pointer ${darkMode ? 'from-purple-900 to-purple-800 hover:from-purple-800 hover:to-purple-900 text-purple-200' : 'from-purple-600 to-purple-600 hover:from-purple-700 hover:to-purple-800 text-white'}`}
+                className="bg-accent hover:bg-accent-dark px-6 py-2.5 rounded-sm text-base font-medium text-white cursor-pointer transition-colors duration-200"
               />
             </div>
           </form>
