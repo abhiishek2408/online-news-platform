@@ -94,7 +94,7 @@ const WeatherPage = () => {
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">Current conditions and a three-day outlook.</p>
         </header>
 
-        <section className="border bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
+        <section className="border bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-600 shadow-sm">
           <div className="p-5 sm:p-7 border-b border-gray-200 dark:border-gray-700">
             <form onSubmit={getCityWeather} className="flex flex-col sm:flex-row gap-3">
               <label htmlFor="city-search" className="sr-only">City name</label>
@@ -104,7 +104,7 @@ const WeatherPage = () => {
                 value={cityInput}
                 onChange={(event) => setCityInput(event.target.value)}
                 placeholder="Search by city..."
-                className="flex-1 px-4 py-3 border rounded-sm bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-accent"
+                className="flex-1 px-4 py-3 border rounded-sm bg-white dark:bg-gray-800 border-gray-400 dark:border-gray-500 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent"
               />
               <button
                 type="submit"
@@ -139,7 +139,9 @@ const WeatherPage = () => {
                   <div className="md:text-right">
                     <div className="inline-flex items-center gap-3">
                       <svg className="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 14.5V5a3 3 0 116 0v9.5a5 5 0 11-6 0zM12 7v7" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 14.5V5a2 2 0 114 0v9.5a4 4 0 11-4 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v8" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5h2M14 8h2M14 11h2" />
                       </svg>
                       <p className="text-6xl sm:text-7xl font-bold tracking-tight text-gray-900 dark:text-white">
                         {Math.round(temperature)}<span className="text-3xl align-top">&deg;C</span>
@@ -148,7 +150,7 @@ const WeatherPage = () => {
                   </div>
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-px border bg-gray-200 dark:bg-gray-700 border-gray-200 dark:border-gray-700">
+                <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-px border bg-gray-300 dark:bg-gray-600 border-gray-300 dark:border-gray-600">
                   <WeatherMetric
                     label="Feels like"
                     value={`${Math.round(currentWeather.main.feels_like)}°C`}
@@ -179,14 +181,16 @@ const WeatherPage = () => {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {forecast.map((item) => (
-                        <article key={item.dt} className="p-4 border-l-4 border-l-accent border-y border-r border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                        <article key={item.dt} className="p-4 border-l-4 border-l-accent border-y border-r border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800">
                           <p className="text-sm font-bold text-gray-900 dark:text-white">
                             {new Date(item.dt_txt).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}
                           </p>
                           <p className="mt-1 text-xs capitalize text-gray-500 dark:text-gray-400">{item.weather?.[0]?.description}</p>
                           <div className="mt-3 flex items-center gap-2">
                             <svg className="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M9 14.5V5a3 3 0 116 0v9.5a5 5 0 11-6 0zM12 7v7" />
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M10 14.5V5a2 2 0 114 0v9.5a4 4 0 11-4 0z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v8" />
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M14 5h2M14 8h2M14 11h2" />
                             </svg>
                             <p className="text-3xl font-bold text-gray-900 dark:text-white">{Math.round(item.main.temp)}&deg;C</p>
                           </div>
@@ -214,7 +218,11 @@ const WeatherPage = () => {
 const WeatherMetric = ({ label, value, icon }) => {
   const icons = {
     temperature: (
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 14.5V5a3 3 0 116 0v9.5a5 5 0 11-6 0zM12 7v7" />
+      <>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M10 14.5V5a2 2 0 114 0v9.5a4 4 0 11-4 0z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v8" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5h2M14 8h2M14 11h2" />
+      </>
     ),
     humidity: (
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 2.5S5.5 9.5 5.5 14a6.5 6.5 0 0013 0C18.5 9.5 12 2.5 12 2.5zM9 15a3 3 0 003 3" />
