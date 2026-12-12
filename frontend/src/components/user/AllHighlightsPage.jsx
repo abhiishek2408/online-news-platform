@@ -24,8 +24,8 @@ const AllHighlightsPage = () => {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-8 min-h-screen">
         {/* Main content */}
         <div className={`w-full md:w-[72%] flex flex-col p-8 rounded-3xl border shadow-xl transition-colors duration-300 ${darkMode ? 'bg-gray-900 border-purple-800' : 'bg-white border-purple-100'}` }>
-          <h2 className={`text-gray-900 dark:text-white text-2xl font-extrabold mb-6 flex items-center gap-2 tracking-tight drop-shadow-lg ${darkMode ? 'drop-shadow-xl' : ''}` }>
-            <i className="fas fa-bolt text-purple-500"></i> All Highlight News
+          <h2 className={`text-gray-900 dark:text-white text-2xl font-extrabold mb-6 tracking-tight ${darkMode ? 'drop-shadow-xl' : ''}` }>
+            All Highlight News
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {highlights.length === 0 ? (
