@@ -90,7 +90,7 @@ const NewsPage = () => {
               </svg>
               <h2 className="text-gray-900 dark:text-white text-xl font-bold">Top Headlines</h2>
             </div>
-            <ul className={`text-sm space-y-2 list-none px-4 py-4 max-h-[600px] overflow-y-auto custom-scroll ${darkMode ? 'text-gray-200 bg-gray-900' : 'text-gray-700 bg-white'}`}>
+            <ul className={`text-sm space-y-2 list-none px-4 py-4 max-h-[600px] overflow-y-auto custom-scroll scrollbar-hide ${darkMode ? 'text-gray-200 bg-gray-900' : 'text-gray-700 bg-white'}`}>
               {articles.slice(0, 15).map((article, idx) => (
                 <li key={idx} className="leading-tight">
                   <a
