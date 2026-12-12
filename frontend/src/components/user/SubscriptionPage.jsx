@@ -43,7 +43,7 @@ const SubscriptionPage = () => {
       {/* Dark mode toggle is now controlled from Navbar/ThemeContext */}
       {/* Card Glow */}
       <div className={`absolute -inset-2 blur-2xl opacity-70 z-0 ${darkMode ? 'bg-gradient-to-br from-purple-900/30 via-pink-900/20 to-yellow-900/10' : 'bg-gradient-to-br from-purple-200/30 via-pink-200/20 to-yellow-100/10'}`}></div>
-      <h2 className={`text-2xl font-extrabold mb-6 text-center tracking-tight z-10 drop-shadow-sm ${darkMode ? 'bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-200 bg-clip-text text-transparent' : 'bg-gradient-to-r from-purple-700 via-pink-600 to-yellow-400 bg-clip-text text-transparent'}`}>
+      <h2 className={`text-gray-900 dark:text-white text-2xl font-extrabold mb-6 text-center tracking-tight z-10 drop-shadow-sm `}>
         Subscribe for Latest News
       </h2>
 
@@ -80,8 +80,8 @@ const SubscriptionPage = () => {
                         ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
                         : 'bg-gray-300 text-gray-400 cursor-not-allowed'
                       : darkMode
-                        ? 'bg-gradient-to-r from-purple-800 to-pink-800 hover:from-purple-900 hover:to-pink-900 text-white scale-[1.03] hover:scale-105'
-                        : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white scale-[1.03] hover:scale-105'
+                        ? 'bg-accent hover:bg-accent-dark  text-white scale-[1.03] hover:scale-105'
+                        : 'bg-accent hover:bg-accent-dark  text-white scale-[1.03] hover:scale-105'
                   }`}
                 >
                   {loading ? 'Subscribing...' : 'Subscribe'}

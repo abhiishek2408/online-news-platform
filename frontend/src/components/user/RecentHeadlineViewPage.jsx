@@ -158,7 +158,7 @@ function RecentHeadlineViewPage() {
                   <p className="text-3xl font-bold text-red-600 dark:text-red-400 mb-6">{error}</p>
                   <a
                     href="/"
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-8 rounded-full shadow-lg"
+                    className="bg-accent hover:bg-accent-dark inline-flex items-center gap-2 text-white font-bold py-3 px-8 rounded-full shadow-lg"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -170,7 +170,7 @@ function RecentHeadlineViewPage() {
 
               {headline && (
                 <>
-                  <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-center mb-4 leading-tight bg-gradient-to-r from-gray-900 via-purple-900 to-pink-900 dark:from-gray-100 dark:via-purple-200 dark:to-pink-200 bg-clip-text text-transparent drop-shadow-sm">
+                  <h1 className="text-gray-900 dark:text-white text-2xl md:text-3xl lg:text-4xl font-extrabold text-center mb-4 leading-tight drop-shadow-sm">
                     {headline.title}
                   </h1>
 
@@ -246,7 +246,7 @@ function RecentHeadlineViewPage() {
                       className={`flex items-center gap-1.5 px-4 py-2 text-sm ${
                         isLiked 
                           ? 'bg-red-50 border border-red-300 text-red-600 dark:bg-red-900/20 dark:border-red-700 dark:text-red-400 cursor-not-allowed' 
-                          : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 dark:from-purple-700 dark:to-pink-700 dark:hover:from-purple-600 dark:hover:to-pink-600 text-white'
+                          : 'bg-accent hover:bg-accent-dark  text-white'
                       } font-semibold rounded-full shadow-md transition-all`}
                     >
                       <svg className="w-4 h-4" fill={isLiked ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>

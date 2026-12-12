@@ -96,7 +96,7 @@ const NewsSection = () => {
         </div>
       ) : (
         <div className={`p-6 w-full shadow-lg rounded-2xl border ${darkMode ? 'bg-gray-900 border-purple-800' : 'bg-white/80 border-purple-100'}`}> 
-          <h2 className={`text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-pink-600 to-blue-600 mb-4 flex items-center gap-2 tracking-tight drop-shadow-lg ${darkMode ? 'drop-shadow-xl' : ''}`}> 
+          <h2 className={`text-gray-900 dark:text-white text-2xl font-extrabold mb-4 flex items-center gap-2 tracking-tight drop-shadow-lg ${darkMode ? 'drop-shadow-xl' : ''}`}>
             <i className="fas fa-magic text-purple-500 animate-pulse"></i> You Might Also Like
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
@@ -127,7 +127,7 @@ const NewsSection = () => {
                 </div>
                 <div className="flex gap-2 mt-auto">
                   <button
-                    className={`flex-1 py-1.5 rounded-lg text-xs font-semibold shadow transition-all duration-200 group-hover:scale-105 flex items-center justify-center gap-1 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white ${darkMode ? 'border border-purple-800' : ''}`}
+                    className={`bg-accent hover:bg-accent-dark flex-1 py-1.5 rounded-lg text-xs font-semibold shadow transition-all duration-200 group-hover:scale-105 flex items-center justify-center gap-1 text-white ${darkMode ? 'border border-purple-800' : ''}`}
                     onClick={() => likeNews(news._id)}
                   >
                     <i className="fas fa-heart"></i> Like
@@ -166,7 +166,7 @@ const NewsSection = () => {
                 placeholder="Add a comment..."
                 className={`border p-2 w-full rounded text-xs focus:ring-2 ${darkMode ? 'bg-gray-900 border-pink-800 text-white focus:ring-pink-800' : 'border-purple-200 focus:ring-pink-200'}`}
               ></textarea>
-              <button className={`bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-3 py-1.5 rounded text-xs font-semibold shadow ${darkMode ? 'border border-purple-800' : ''}`}>Post</button>
+              <button className={`bg-accent hover:bg-accent-dark  text-white px-3 py-1.5 rounded text-xs font-semibold shadow ${darkMode ? 'border border-purple-800' : ''}`}>Post</button>
             </form>
             <ul className={`mt-3 space-y-1 text-xs max-h-40 overflow-y-auto pr-1 ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}>
               {modalContent.comments.map((c, i) => (

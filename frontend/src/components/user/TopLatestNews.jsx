@@ -86,7 +86,7 @@ const LatestNews = () => {
               
               {/* Title */}
               <div>
-                <h2 className={`text-2xl font-extrabold bg-clip-text text-transparent ${darkMode ? 'bg-gradient-to-r from-purple-400 via-purple-500 to-pink-500 drop-shadow-lg' : 'bg-gradient-to-r from-purple-600 via-purple-700 to-pink-600'}`}> 
+                <h2 className={`text-gray-900 dark:text-white text-2xl font-extrabold ${darkMode ? 'drop-shadow-lg' : ''}`}>
                   Latest News
                 </h2>
                 <p className={`text-xs mt-0.5 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Stay updated with breaking stories</p>
@@ -214,7 +214,7 @@ const LatestNews = () => {
           <div className="flex justify-end">
             <Link
               to="/user/dashboard/all-latestnews"
-              className={`inline-flex items-center gap-2 px-5 py-2.5 font-bold text-sm rounded-full shadow-md transition-all duration-300 hover:scale-105 overflow-hidden relative ${darkMode ? 'bg-gradient-to-r from-purple-700 to-pink-700 hover:from-purple-600 hover:to-pink-600 text-white border border-purple-700' : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white'}`}
+              className={`bg-accent hover:bg-accent-dark inline-flex items-center gap-2 px-5 py-2.5 font-bold text-sm rounded-full shadow-md transition-all duration-300 hover:scale-105 overflow-hidden relative ${darkMode ? ' text-white border border-purple-700' : ' text-white'}`}
             >
               <span>See More Latest News</span>
               <svg 

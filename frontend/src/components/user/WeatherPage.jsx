@@ -176,7 +176,7 @@ const WeatherPage = () => {
               />
               <button
                 onClick={getCityWeather}
-                className="bg-gradient-to-r text-white px-5 py-2 rounded-lg text-sm font-bold shadow-xl transition-all duration-200 from-purple-700 to-purple-600 hover:from-purple-600 hover:to-purple-700 backdrop-blur-[6px] border border-purple-700/30"
+                className="bg-accent hover:bg-accent-dark  text-white px-5 py-2 rounded-lg text-sm font-bold shadow-xl transition-all duration-200 backdrop-blur-[6px] border border-purple-700/30"
                 style={{boxShadow: '0 2px 12px 0 rgba(236,72,153,0.22)', border: '2px solid rgba(236,72,153,0.18)'}}
               >
                 Search

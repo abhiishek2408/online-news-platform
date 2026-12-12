@@ -100,7 +100,7 @@ const AdminEntityManager = ({ apiUrl, entityName, fields = [{ key: 'name', label
         <div className="mb-4">
           <button
             onClick={() => { setShowModal(true); setEditItem(null); }}
-            className="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-semibold shadow hover:scale-105 transition"
+            className="bg-accent hover:bg-accent-dark px-4 py-2 text-white rounded-lg font-semibold shadow hover:scale-105 transition"
           >
             Add {entityName}
           </button>

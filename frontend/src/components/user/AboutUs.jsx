@@ -7,7 +7,7 @@ const AboutUs = () => {
     <div className={`min-h-screen flex items-center justify-center px-4 py-12 ${darkMode ? 'bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900' : 'bg-gradient-to-br from-purple-100 via-pink-100 to-yellow-50'}`}>
       <div className={`max-w-3xl w-full rounded-3xl shadow-2xl p-10 border backdrop-blur-xl ${darkMode ? 'bg-gray-900/90 border-purple-800' : 'bg-white/90 border-purple-200'}`}>
         <div className="mb-8 text-center">
-          <h1 className={`text-4xl font-extrabold mb-4 drop-shadow-sm bg-clip-text text-transparent ${darkMode ? 'bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-200' : 'bg-gradient-to-r from-purple-700 via-pink-600 to-yellow-400'}`}>About NewsAlpha</h1>
+          <h1 className={`text-gray-900 dark:text-white text-4xl font-extrabold mb-4 drop-shadow-sm `}>About NewsAlpha</h1>
           <p className={`text-lg font-medium ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}>Your trusted source for the latest news, insights, and stories from around the world.</p>
         </div>
         <div className={`space-y-6 text-base font-light ${darkMode ? 'text-gray-100' : 'text-gray-800'}`}>

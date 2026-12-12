@@ -36,7 +36,7 @@ const NewsPage = () => {
       <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Main content */}
         <main className={`lg:col-span-3 backdrop-blur-xl p-8 rounded-3xl border ring-1 shadow-none transition-colors duration-300 ${darkMode ? 'bg-gray-900/80 border-purple-800/60 ring-pink-900/40' : 'bg-white/80 border-purple-200/60 ring-pink-100/40'}` }>
-          <h1 className={`text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-purple-700 via-pink-600 to-yellow-400 bg-clip-text text-transparent mb-8 text-center sm:text-left tracking-tight ${darkMode ? 'drop-shadow-lg' : ''}` }>
+          <h1 className={`text-gray-900 dark:text-white text-3xl sm:text-4xl font-extrabold mb-8 text-center sm:text-left tracking-tight ${darkMode ? 'drop-shadow-lg' : ''}` }>
             {keyword} News
           </h1>
 
@@ -73,7 +73,7 @@ const NewsPage = () => {
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`mt-4 inline-block text-center bg-gradient-to-r text-white text-sm font-bold px-5 py-2 rounded-full shadow-md z-10 relative transition-all duration-200 ${darkMode ? 'from-purple-700 to-pink-700 hover:from-purple-600 hover:to-pink-600' : 'from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'}`}
+                    className={`bg-accent hover:bg-accent-dark mt-4 inline-block text-center text-white text-sm font-bold px-5 py-2 rounded-full shadow-md z-10 relative transition-all duration-200 `}
                   >
                     Read More
                   </a>
@@ -88,7 +88,7 @@ const NewsPage = () => {
           <div className={`rounded-3xl m-0 p-0 overflow-hidden border-0 shadow-xl backdrop-blur-xl transition-colors duration-300 ${darkMode ? 'bg-gradient-to-br from-gray-900/90 via-purple-900/80 to-pink-900/80' : 'bg-gradient-to-br from-white/90 via-purple-50/80 to-pink-100/80'}` }>
             <div className={`p-6 flex flex-col items-center justify-center border-b bg-white/60 dark:bg-gray-900/60 transition-colors duration-300 ${darkMode ? 'border-gray-800 bg-gray-900/60' : 'border-gray-100 bg-white/60'}` }>
               {/* Icon removed as per request */}
-              <h2 className={`text-xl font-extrabold bg-gradient-to-r from-purple-700 via-pink-600 to-yellow-400 bg-clip-text text-transparent mb-0 text-center tracking-wide drop-shadow-sm ${darkMode ? 'drop-shadow-lg' : ''}` }>
+              <h2 className={`text-gray-900 dark:text-white text-xl font-extrabold mb-0 text-center tracking-wide drop-shadow-sm ${darkMode ? 'drop-shadow-lg' : ''}` }>
                 Top Headlines
               </h2>
             </div>
@@ -99,7 +99,7 @@ const NewsPage = () => {
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-start gap-2 font-medium transition-all duration-200 rounded-lg px-2 py-1 hover:shadow-md ${darkMode ? 'hover:bg-gradient-to-r hover:from-purple-900/40 hover:to-pink-900/40' : 'hover:bg-gradient-to-r hover:from-purple-100/70 hover:to-pink-100/70'}`}
+                    className={`bg-accent hover:bg-accent-dark flex items-start gap-2 font-medium transition-all duration-200 rounded-lg px-2 py-1 hover:shadow-md `}
                   >
                     <span className={`inline-block w-6 h-6 flex-shrink-0 rounded-full text-xs font-bold flex items-center justify-center group-hover:bg-purple-200 group-hover:text-purple-800 transition-all duration-200 shadow-sm ${darkMode ? 'bg-gray-700 text-gray-300' : 'bg-gray-200 text-gray-600'}` }>
                       {idx + 1}

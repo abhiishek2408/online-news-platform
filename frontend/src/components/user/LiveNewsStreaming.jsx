@@ -96,7 +96,7 @@ const LiveNewsStreaming = () => {
                 </div>
 
                 <div>
-                  <h1 className={`text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-purple-600 via-purple-700 to-pink-600 dark:from-purple-400 dark:via-purple-500 dark:to-pink-500 bg-clip-text text-transparent tracking-tight ${darkMode ? 'drop-shadow-lg' : ''}`}>Live News Streaming</h1>
+                  <h1 className={`text-gray-900 dark:text-white text-2xl md:text-3xl font-extrabold tracking-tight ${darkMode ? 'drop-shadow-lg' : ''}`}>Live News Streaming</h1>
                   <p className={`text-xs md:text-sm mt-1 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>Real-time updates & broadcast</p>
                 </div>
               </div>

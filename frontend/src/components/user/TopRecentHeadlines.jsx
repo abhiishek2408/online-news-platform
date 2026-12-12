@@ -50,7 +50,7 @@ const RecentHeadlines = ({ hideTitle, hideViewAll }) => {
               </div>
               {/* Title */}
               <div>
-                <h2 className={`text-xl font-extrabold bg-clip-text text-transparent ${darkMode ? 'bg-gradient-to-r from-purple-400 via-purple-500 to-pink-500' : 'bg-gradient-to-r from-purple-600 via-purple-700 to-pink-600'}` }>
+                <h2 className={`text-gray-900 dark:text-white text-xl font-extrabold ` }>
                   Recent Headlines
                 </h2>
                 <p className={`text-xs mt-0.5 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Latest breaking news</p>
@@ -138,7 +138,7 @@ const RecentHeadlines = ({ hideTitle, hideViewAll }) => {
         <div className={`relative mt-5 pt-4 border-t ${darkMode ? 'border-purple-800' : 'border-gray-200'}` }>
           <Link
             to="/user/dashboard/all-headlines"
-            className={`group/btn flex items-center justify-center gap-2 w-full px-4 py-2.5 font-bold text-sm rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 overflow-hidden relative ${darkMode ? 'bg-gradient-to-r from-purple-700 to-pink-700 hover:from-purple-600 hover:to-pink-600 text-white' : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white'}`}
+            className={`bg-accent hover:bg-accent-dark group/btn flex items-center justify-center gap-2 w-full px-4 py-2.5 font-bold text-sm rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 overflow-hidden relative ${darkMode ? ' text-white' : ' text-white'}`}
           >
             {/* Animated Background Shine */}
             <div className="absolute inset-0 w-1/2 h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover/btn:translate-x-[200%] transition-transform duration-700"></div>

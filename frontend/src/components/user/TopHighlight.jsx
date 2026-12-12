@@ -119,7 +119,7 @@ const TopHighlight = () => {
                       
                       {/* Title with gradient text */}
                       <div>
-                        <h2 className={`text-3xl font-extrabold bg-gradient-to-r from-purple-600 via-purple-700 to-pink-600 dark:from-purple-400 dark:via-purple-500 dark:to-pink-500 bg-clip-text text-transparent tracking-tight ${darkMode ? 'drop-shadow-lg' : ''}`}>
+                        <h2 className={`text-gray-900 dark:text-white text-3xl font-extrabold tracking-tight ${darkMode ? 'drop-shadow-lg' : ''}`}>
                           Top Highlight
                         </h2>
                         <p className={`text-sm mt-1 flex items-center gap-1.5 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}> 
@@ -163,7 +163,7 @@ const TopHighlight = () => {
                     <div className="absolute -left-1 top-1/2 -translate-y-1/2 h-1/2 w-1.5 bg-gradient-to-b from-purple-500 via-purple-600 to-pink-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:h-3/4"></div>
                     
                     {/* Title with Larger Size */}
-                    <h3 className={`text-3xl md:text-4xl font-extrabold leading-tight tracking-tight group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:via-purple-700 group-hover:to-pink-600 dark:group-hover:from-purple-400 dark:group-hover:via-purple-500 dark:group-hover:to-pink-400 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-500 line-clamp-3 drop-shadow-sm ${darkMode ? 'text-white' : 'text-gray-900'} ${darkMode ? 'drop-shadow-lg' : ''}`}>
+                    <h3 className={`text-gray-900 dark:text-white text-3xl md:text-4xl font-extrabold leading-tight tracking-tight transition-all duration-500 line-clamp-3 drop-shadow-sm ${darkMode ? 'text-white' : 'text-gray-900'} ${darkMode ? 'drop-shadow-lg' : ''}`}>
                       {highlight.title}
                     </h3>
                   </Link>
@@ -317,7 +317,7 @@ const TopHighlight = () => {
                     
                     <Link
                       to="/user/dashboard/allhighlightnews"
-                      className={`group relative flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 dark:from-purple-700 dark:to-pink-700 dark:hover:from-purple-600 dark:hover:to-pink-600 text-white font-bold text-sm rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 overflow-hidden ${darkMode ? 'border border-purple-700' : ''}`}
+                      className={`bg-accent hover:bg-accent-dark group relative flex items-center gap-2 px-5 py-2.5 text-white font-bold text-sm rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 overflow-hidden ${darkMode ? 'border border-purple-700' : ''}`}
                     >
                       {/* Animated Background Shine */}
                       <div className="absolute inset-0 w-1/2 h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-700"></div>

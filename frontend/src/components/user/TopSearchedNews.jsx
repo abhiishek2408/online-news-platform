@@ -73,7 +73,7 @@ const TopSearchedNews = () => {
                 
                 {/* Title */}
                 <div>
-                  <h2 className={`text-2xl md:text-3xl font-extrabold bg-clip-text text-transparent ${darkMode ? 'bg-gradient-to-r from-purple-400 via-purple-500 to-pink-500 drop-shadow-lg' : 'bg-gradient-to-r from-purple-600 via-purple-700 to-pink-600'}` }>
+                  <h2 className={`text-gray-900 dark:text-white text-2xl md:text-3xl font-extrabold ${darkMode ? ' drop-shadow-lg' : ' '}` }>
                     Top Searched News
                   </h2>
                   <p className={`text-sm mt-1 ${darkMode ? 'text-gray-300' : 'text-gray-500'}` }>Trending topics & popular stories</p>
@@ -144,7 +144,7 @@ const TopSearchedNews = () => {
                       href={article.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center justify-center gap-2 bg-gradient-to-r text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-md mt-auto transition-colors duration-300 hover:scale-105 overflow-hidden relative ${darkMode ? 'from-purple-700 to-pink-700 hover:from-purple-600 hover:to-pink-600' : 'from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'}`}
+                      className={`bg-accent hover:bg-accent-dark inline-flex items-center justify-center gap-2 text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-md mt-auto transition-colors duration-300 hover:scale-105 overflow-hidden relative `}
                     >
                       <span>Read More</span>
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
