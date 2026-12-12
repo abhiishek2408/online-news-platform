@@ -24,7 +24,10 @@ const AllHighlightsPage = () => {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-8 min-h-screen">
         {/* Main content */}
         <div className={`w-full md:w-[72%] flex flex-col p-8 rounded-3xl border shadow-xl transition-colors duration-300 ${darkMode ? 'bg-gray-900 border-purple-800' : 'bg-white border-purple-100'}` }>
-          <h2 className={`text-gray-900 dark:text-white text-2xl font-extrabold mb-6 tracking-tight ${darkMode ? 'drop-shadow-xl' : ''}` }>
+          <h2 className="text-gray-900 dark:text-white text-2xl font-bold mb-6 flex items-center gap-2 tracking-tight">
+            <svg className="w-6 h-6 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v18m9-9H3m15.364-6.364l-12.728 12.728M18.364 18.364L5.636 5.636" />
+            </svg>
             All Highlight News
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -44,10 +47,10 @@ const AllHighlightsPage = () => {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       style={{ animation: 'fadeIn 1s forwards' }}
                     />
-                    <span className="absolute top-2 left-2 bg-purple-500 text-white text-xs px-2 py-0.5 rounded-full font-semibold shadow">Highlight</span>
+                    <span className="absolute top-2 left-2 bg-accent text-white text-xs px-2 py-0.5 font-semibold">Highlight</span>
                   </div>
                   <div className="p-4 flex-1 flex flex-col">
-                    <h3 className={`text-lg font-bold mb-1 group-hover:text-purple-700 transition-colors line-clamp-2 ${darkMode ? 'text-white drop-shadow-lg' : 'text-gray-900'}`}>{highlight.title}</h3>
+                    <h3 className={`text-lg font-bold mb-1 line-clamp-2 ${darkMode ? 'text-white' : 'text-gray-900'}`}>{highlight.title}</h3>
                     <p className={`text-sm mb-2 line-clamp-3 ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>{highlight.description}</p>
                   </div>
                 </a>
