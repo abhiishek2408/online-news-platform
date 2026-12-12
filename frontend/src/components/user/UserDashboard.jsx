@@ -11,7 +11,7 @@ const UserDashboard = () => {
     <SearchProvider>
       <div className={darkMode ? 'bg-gray-900 min-h-screen text-white' : 'bg-white min-h-screen text-gray-900'}>
         <Navbar />
-        <main className="">
+        <main className="min-w-0">
           <Outlet />
         </main>
         <Footer />
