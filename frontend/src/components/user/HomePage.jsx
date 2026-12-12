@@ -13,8 +13,8 @@ const HomePage = () => {
   return (
     <div className={`w-full px-2 sm:px-4 md:px-6 lg:px-0 min-h-screen transition-colors duration-300 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
       {/* TopHighlight + RecentHeadlines */}
-      <div className={`w-full max-w-[1200px] mb-2 p-3 mt-0 mx-auto text-sm transition-colors duration-300 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
-        <div className="flex flex-col lg:flex-row gap-4 items-start">
+      <div className={`w-full max-w-[1200px] mb-1 p-2 mt-0 mx-auto text-sm transition-colors duration-300 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
+        <div className="flex flex-col lg:flex-row gap-3 items-start">
           <div className="flex-1 w-full">
             <TopHighlight />
           </div>
@@ -25,8 +25,8 @@ const HomePage = () => {
       </div>
 
       {/* LatestNews + Poll */}
-      <div className={`w-full max-w-[1200px] p-3 pt-0 mb-3 mx-auto text-sm transition-colors duration-300 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
-        <div className="flex flex-col lg:flex-row gap-4 items-start">
+      <div className={`w-full max-w-[1200px] p-2 pt-0 mb-2 mx-auto text-sm transition-colors duration-300 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
+        <div className="flex flex-col lg:flex-row gap-3 items-start">
          <div className="w-[100%] sm:w-[95%] md:w-[85%] lg:flex-1 mx-auto">
             <LatestNews />
          </div>

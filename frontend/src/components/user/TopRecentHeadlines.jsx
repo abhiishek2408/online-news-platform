@@ -27,10 +27,10 @@ const RecentHeadlines = ({ hideTitle, hideViewAll }) => {
   }, []);
 
   return (
-    <div className={`group relative border p-6 flex flex-col w-full max-w-md shadow-sm overflow-hidden ${darkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'}`}>
+    <div className={`group relative border p-4 flex flex-col w-full max-w-md shadow-sm overflow-hidden ${darkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'}`}>
       {/* Header Section */}
       {!loading && !hideTitle && (
-        <div className={`relative mb-5 pb-4 border-b ${darkMode ? 'border-gray-700' : 'border-gray-200'}` }>
+        <div className={`relative mb-3 pb-3 border-b ${darkMode ? 'border-gray-700' : 'border-gray-200'}` }>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               {/* Title */}
@@ -47,7 +47,7 @@ const RecentHeadlines = ({ hideTitle, hideViewAll }) => {
 
       {/* Headlines List */}
       <div className="relative flex-1 overflow-y-auto custom-scroll max-h-[530px] pr-2">
-        <ul className="space-y-2.5">
+        <ul className="space-y-2">
           {loading ? (
             Array.from({ length: 16 }).map((_, idx) => (
               <li
@@ -109,7 +109,7 @@ const RecentHeadlines = ({ hideTitle, hideViewAll }) => {
 
       {/* Footer - View More Link */}
       {!hideViewAll && !loading && headlines.length > 0 && (
-        <div className={`relative mt-5 pt-4 border-t ${darkMode ? 'border-gray-700' : 'border-gray-200'}` }>
+        <div className={`relative mt-3 pt-3 border-t ${darkMode ? 'border-gray-700' : 'border-gray-200'}` }>
           <Link
             to="/user/dashboard/all-headlines"
             className="bg-accent hover:bg-accent-dark group/btn flex items-center justify-center gap-2 w-full px-4 py-2.5 font-bold text-sm rounded-sm transition-colors duration-200 text-white"

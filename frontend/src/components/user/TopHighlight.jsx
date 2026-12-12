@@ -71,13 +71,13 @@ const TopHighlight = () => {
   };
 
   return (
-    <div className={`flex flex-col w-full min-h-[590px] gap-4 rounded-xl ${darkMode ? 'bg-gray-900' : 'bg-white'} transition-colors duration-300`}>
-      <div className={`min-h-[500px] w-full shadow-sm overflow-hidden border ${darkMode ? 'border-gray-700 bg-gray-800' : 'border-gray-200 bg-white'}`}>
+    <div className={`flex flex-col w-full gap-2 ${darkMode ? 'bg-gray-900' : 'bg-white'} transition-colors duration-300`}>
+      <div className={`w-full shadow-sm overflow-hidden border ${darkMode ? 'border-gray-700 bg-gray-800' : 'border-gray-200 bg-white'}`}>
         
         {/* Content or Skeleton */}
         <div className="flex flex-col h-full">
           {loading ? (
-            <div className={`p-6 space-y-6 animate-pulse ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
+            <div className={`p-4 space-y-4 animate-pulse ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
               {/* Skeleton Header */}
               <div className="space-y-3">
                 <div className={`h-8 ${darkMode ? 'bg-gray-700' : 'bg-gray-200'} rounded-sm w-3/4`}></div>
@@ -98,7 +98,7 @@ const TopHighlight = () => {
             highlight && (
               <>
                 {/* Header Section */}
-                <div className={`relative p-6 pb-5 border-b ${darkMode ? 'border-gray-700 bg-gray-900' : 'border-gray-200 bg-white'} overflow-hidden`}>
+                <div className={`relative px-4 py-3 border-b ${darkMode ? 'border-gray-700 bg-gray-900' : 'border-gray-200 bg-white'} overflow-hidden`}>
                   <div className="relative flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div>
@@ -114,11 +114,11 @@ const TopHighlight = () => {
                 </div>
 
                 {/* Content Section */}
-                <div className={`p-6 pt-4 flex-1 flex flex-col space-y-5 ${darkMode ? 'bg-gray-900' : 'bg-white'} transition-colors duration-300`}>
+                <div className={`px-4 py-3 flex-1 flex flex-col space-y-3 ${darkMode ? 'bg-gray-900' : 'bg-white'} transition-colors duration-300`}>
                   {/* Title */}
                   <Link
                     to={`/user/dashboard/articleviewpage?id=${highlight._id}`}
-                    className="group relative block p-5 pb-3 -mx-2 transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-800"
+                    className="group relative block px-3 py-2 -mx-2 transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-800"
                   >
                     <h3 className="text-gray-900 dark:text-white text-3xl md:text-4xl font-extrabold leading-tight tracking-tight line-clamp-3">
                       {highlight.title}
@@ -127,7 +127,7 @@ const TopHighlight = () => {
 
 
                       {/* Meta Info Section - matches requested design */}
-                      <div className="flex items-center justify-between gap-4 mb-1 mt-6 flex-wrap">
+                      <div className="flex items-center justify-between gap-3 mb-1 mt-3 flex-wrap">
                         <div className={`flex items-center gap-1.5 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
                           <svg className="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
