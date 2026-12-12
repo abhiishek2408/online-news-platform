@@ -1,72 +1,80 @@
 import React, { useState, useEffect, useCallback } from "react";
 
+const API_BASE = "https://online-news-platform-backend.onrender.com/api/weather";
+
 const WeatherPage = () => {
   const [currentWeather, setCurrentWeather] = useState(null);
   const [forecast, setForecast] = useState([]);
   const [cityInput, setCityInput] = useState("");
-  const [showSearch, setShowSearch] = useState(false);
-  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const getForecast = useCallback(async (lat, lon) => {
     try {
-      const res = await fetch(`https://online-news-platform-backend.onrender.com/api/weather/forecast?lat=${lat}&lon=${lon}`);
+      const res = await fetch(`${API_BASE}/forecast?lat=${lat}&lon=${lon}`);
+      if (!res.ok) throw new Error("Forecast unavailable");
       const data = await res.json();
-      const filtered = data.list.filter((_, i) => i % 8 === 0).slice(0, 3);
-      setForecast(filtered);
+      setForecast((data.list || []).filter((_, index) => index % 8 === 0).slice(0, 3));
     } catch (err) {
       console.error("Forecast error:", err);
-      setError(" Unable to load forecast.");
+      setForecast([]);
     }
   }, []);
 
   const fetchWeatherByCoords = useCallback(async (lat, lon) => {
+    setLoading(true);
+    setError("");
     try {
-      const res = await fetch(`https://online-news-platform-backend.onrender.com/api/weather/current?lat=${lat}&lon=${lon}`);
+      const res = await fetch(`${API_BASE}/current?lat=${lat}&lon=${lon}`);
+      if (!res.ok) throw new Error("Weather unavailable");
       const data = await res.json();
       setCurrentWeather(data);
-      getForecast(lat, lon);
+      await getForecast(lat, lon);
     } catch (err) {
       console.error("Current weather error:", err);
-      setError(" Unable to fetch weather.");
+      setError("Unable to load weather for your location.");
+    } finally {
+      setLoading(false);
     }
   }, [getForecast]);
 
   const getCurrentLocationWeather = useCallback(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude;
-          const lon = pos.coords.longitude;
-          fetchWeatherByCoords(lat, lon);
-        },
-        (err) => {
-          console.warn(err);
-          setError(" Unable to access your location. Please allow permission.");
-        }
-      );
-    } else {
-      setError(" Your browser doesn't support geolocation.");
-    }
-  }, [fetchWeatherByCoords]);
-
-  const getCityWeather = async () => {
-    if (!cityInput.trim()) {
-      alert("Please enter a city name.");
+    if (!navigator.geolocation) {
+      setError("Location is not supported by this browser.");
+      setLoading(false);
       return;
     }
 
-    try {
-      const res = await fetch(`https://online-news-platform-backend.onrender.com/api/weather/city?q=${cityInput.trim()}`);
-      const data = await res.json();
-      if (data.cod === 200) {
-        setCurrentWeather(data);
-        setForecast([]);
-      } else {
-        setError("City not found.");
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => fetchWeatherByCoords(coords.latitude, coords.longitude),
+      () => {
+        setError("Location access was denied. Search for a city below.");
+        setLoading(false);
       }
+    );
+  }, [fetchWeatherByCoords]);
+
+  const getCityWeather = async (event) => {
+    event.preventDefault();
+    const city = cityInput.trim();
+    if (!city) {
+      setError("Enter a city name.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(`${API_BASE}/city?q=${encodeURIComponent(city)}`);
+      const data = await res.json();
+      if (!res.ok || data.cod !== 200) throw new Error("City not found");
+      setCurrentWeather(data);
+      setForecast([]);
     } catch (err) {
       console.error("City weather error:", err);
-      setError("Error fetching data.");
+      setError("City not found. Check the spelling and try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -74,130 +82,114 @@ const WeatherPage = () => {
     getCurrentLocationWeather();
   }, [getCurrentLocationWeather]);
 
+  const weather = currentWeather?.weather?.[0];
+  const temperature = currentWeather?.main?.temp;
+
   return (
-    <div className="min-h-screen py-12 px-4 flex items-center justify-center transition-colors duration-300 bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 text-white"> 
-      <div className="relative max-w-4xl w-full mx-auto rounded-3xl overflow-hidden border-2 shadow-2xl border-purple-800/50 bg-gradient-to-br from-gray-900/70 via-purple-900/60 to-gray-900/40 ring-2 ring-purple-200/40 ring-offset-gray-900 backdrop-blur-[16px] p-0 transition-colors duration-300 text-white" style={{boxShadow: '0 16px 64px 0 rgba(31, 38, 135, 0.45)', border: '2.5px solid rgba(124,58,237,0.22)'}}>
-        {/* Premium animated shine overlay */}
-        <div className="absolute inset-0 pointer-events-none z-20">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-24 bg-gradient-to-r from-white/40 via-purple-200/20 to-gray-900/0 blur-[40px] opacity-70 animate-pulse rounded-b-3xl"></div>
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-16 bg-gradient-to-r from-purple-200/30 via-purple-200/20 to-white/0 blur-[32px] opacity-50 animate-pulse rounded-t-3xl"></div>
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-2/3 bg-gradient-to-b from-purple-400/30 via-purple-400/10 to-white/0 blur-[32px] opacity-30 animate-pulse rounded-r-3xl"></div>
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-16 h-2/3 bg-gradient-to-b from-purple-400/30 via-purple-400/10 to-white/0 blur-[32px] opacity-30 animate-pulse rounded-l-3xl"></div>
-        </div>
-        {/* Animated highlight overlay */}
-        <div className="absolute inset-0 pointer-events-none z-10">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-24 bg-gradient-to-r from-white/30 via-purple-200/10 to-gray-900/0 blur-[32px] opacity-60 animate-pulse rounded-b-3xl"></div>
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-16 bg-gradient-to-r from-purple-200/20 via-purple-200/10 to-white/0 blur-[24px] opacity-40 animate-pulse rounded-t-3xl"></div>
-        </div>
-        {/* Decorative Gradient Circles */}
-        <div className={`absolute -top-24 -left-24 w-96 h-96 rounded-full blur-[120px] z-0 animate-pulse bg-gradient-to-br from-purple-900/80 via-gray-900/60 to-gray-900/0`}></div>
-        <div className={`absolute -bottom-32 -right-32 w-[28rem] h-[28rem] rounded-full blur-[120px] z-0 animate-pulse bg-gradient-to-tr from-purple-900/60 via-gray-900/60 to-gray-900/0`}></div>
-        {/* Multi-layer glowing border */}
-        <div className="absolute inset-0 rounded-3xl pointer-events-none border-4 border-white/10 shadow-[0_0_60px_20px_rgba(236,72,153,0.18)]"></div>
-        <div className="absolute inset-0 rounded-3xl pointer-events-none border-2 border-purple-400/10 shadow-[0_0_40px_10px_rgba(124,58,237,0.10)]"></div>
+    <main className="min-h-[calc(100vh-160px)] px-4 py-8 sm:py-10 bg-gray-50 dark:bg-gray-900">
+      <div className="max-w-5xl mx-auto">
+        <header className="mb-6 border-l-4 border-l-accent pl-4">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">Live weather</p>
+          <h1 className="mt-1 text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">Weather Forecast</h1>
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">Current conditions and a three-day outlook.</p>
+        </header>
 
-        <div className="relative z-10 p-10 sm:p-14">
-          <div className="flex flex-col items-center mb-8">
-            <div className="bg-gradient-to-br from-purple-600 via-purple-500 to-yellow-400 p-4 rounded-full mb-3 animate-spin-slow">
-              <svg className="w-12 h-12 text-white opacity-90" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 15a4 4 0 004 4h10a4 4 0 004-4M7 15V7a5 5 0 0110 0v8" />
-              </svg>
-            </div>
-            <h2 className="text-5xl font-extrabold text-center tracking-tight text-white">
-              Weather Forecast
-            </h2>
-            <p className="text-base mt-2 font-medium text-white">Stay updated with the latest weather</p>
-          </div>
-
-          {error && <p className="text-white text-sm mb-4 text-center font-semibold">{error}</p>}
-
-          {currentWeather && (
-            <div className="relative bg-gradient-to-br rounded-2xl p-10 text-center mb-8 border shadow-2xl backdrop-blur-[16px] transition-colors duration-300 from-purple-900/80 to-gray-900/60 border-purple-800/60 bg-gray-900/30 text-white" style={{boxShadow: '0 12px 48px 0 rgba(31, 38, 135, 0.28)', border: '2.5px solid rgba(124,58,237,0.22)'}}>
-              {/* Animated shine and reflection highlight */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-10 bg-white/30 blur-[24px] opacity-40 rounded-b-2xl pointer-events-none animate-pulse"></div>
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-6 bg-gradient-to-r from-purple-200/30 via-purple-200/20 to-white/0 blur-[16px] opacity-30 rounded-t-2xl pointer-events-none animate-pulse"></div>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-2xl font-bold mb-3 text-white"> 
-                <span className="inline-flex items-center gap-2">
-                  <svg className="w-7 h-7 text-purple-500" fill="currentColor" viewBox="0 0 20 20"><path d="M5.05 4.05a7 7 0 119.9 9.9A7 7 0 015.05 4.05z" /></svg>
-                  {currentWeather.name}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <svg className="w-7 h-7 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 2.03a1 1 0 011.42 1.42l-.7.7a1 1 0 01-1.42-1.42l.7-.7zM18 9a1 1 0 100 2h-1a1 1 0 100-2h1zm-2.03 4.22a1 1 0 011.42 1.42l-.7.7a1 1 0 01-1.42-1.42l.7-.7zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.22-2.03a1 1 0 01-1.42 1.42l-.7-.7a1 1 0 011.42-1.42l.7.7zM4 11a1 1 0 100-2H3a1 1 0 100 2h1zm2.03-4.22a1 1 0 01-1.42-1.42l.7-.7a1 1 0 011.42 1.42l-.7.7z" /></svg>
-                  {currentWeather.weather[0].description}
-                </span>
-              </div>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-8 my-4">
-                <span className="text-7xl font-extrabold text-white"> 
-                  {currentWeather.main.temp}&deg;C
-                </span>
-                <span className="flex flex-col items-center text-white"> 
-                  <svg className="w-8 h-8 mb-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3" /></svg>
-                  <span className="text-base font-semibold">Humidity: {currentWeather.main.humidity}%</span>
-                </span>
-              </div>
-            </div>
-          )}
-
-          {forecast.length > 0 && (
-            <div className="mt-10">
-              <h4 className="text-2xl font-bold mb-6 text-center tracking-wide text-white"> 
-                3-Day Forecast
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 z-10 relative">
-                {forecast.map((item, index) => (
-                  <div
-                    key={index}
-                    className="relative flex flex-col items-center justify-center bg-gradient-to-br rounded-2xl p-6 border shadow-xl z-20 transition-colors duration-300 from-purple-900/80 via-gray-900/60 to-gray-900/40 border-purple-800/80 bg-gray-900/20 backdrop-blur-[12px] text-white"
-                    style={{boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.18)', border: '2px solid rgba(124,58,237,0.18)'}}
-                  >
-                    {/* Animated highlight */}
-                    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-2/3 h-4 bg-white/30 blur-[16px] opacity-40 rounded pointer-events-none animate-pulse"></div>
-                    <div className="font-semibold text-lg mb-2 text-white"> 
-                      {new Date(item.dt_txt).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
-                    </div>
-                    <div className="text-base mb-2 capitalize text-white">{item.weather[0].description}</div>
-                    <div className="text-4xl font-bold mb-2 text-white">{item.main.temp}&deg;C</div>
-                    <svg className="w-10 h-10 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 2.03a1 1 0 011.42 1.42l-.7.7a1 1 0 01-1.42-1.42l.7-.7zM18 9a1 1 0 100 2h-1a1 1 0 100-2h1zm-2.03 4.22a1 1 0 011.42 1.42l-.7.7a1 1 0 01-1.42-1.42l.7-.7zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.22-2.03a1 1 0 01-1.42 1.42l-.7-.7a1 1 0 011.42-1.42l.7.7zM4 11a1 1 0 100-2H3a1 1 0 100 2h1zm2.03-4.22a1 1 0 01-1.42-1.42l.7-.7a1 1 0 011.42 1.42l-.7.7z"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {showSearch && (
-            <div className="mt-8 flex gap-2 items-center justify-center">
+        <section className="border bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
+          <div className="p-5 sm:p-7 border-b border-gray-200 dark:border-gray-700">
+            <form onSubmit={getCityWeather} className="flex flex-col sm:flex-row gap-3">
+              <label htmlFor="city-search" className="sr-only">City name</label>
               <input
-                type="text"
+                id="city-search"
+                type="search"
                 value={cityInput}
-                onChange={(e) => setCityInput(e.target.value)}
-                placeholder="Enter city name"
-                className="flex-grow px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 text-sm placeholder-purple-400 transition-colors duration-300 border-purple-800 bg-gray-900/40 focus:ring-purple-700 text-white placeholder-white backdrop-blur-[8px] shadow-inner"
-                style={{boxShadow: '0 2px 12px 0 rgba(124,58,237,0.18)', border: '2px solid rgba(236,72,153,0.18)'}}
+                onChange={(event) => setCityInput(event.target.value)}
+                placeholder="Search by city..."
+                className="flex-1 px-4 py-3 border rounded-sm bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-accent"
               />
               <button
-                onClick={getCityWeather}
-                className="bg-accent hover:bg-accent-dark  text-white px-5 py-2 rounded-lg text-sm font-bold shadow-xl transition-all duration-200 backdrop-blur-[6px] border border-purple-700/30"
-                style={{boxShadow: '0 2px 12px 0 rgba(236,72,153,0.22)', border: '2px solid rgba(236,72,153,0.18)'}}
+                type="submit"
+                disabled={loading}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-accent hover:bg-accent-dark disabled:bg-gray-400 text-white text-sm font-bold transition-colors"
               >
-                Search
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35m1.35-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                {loading ? "Updating..." : "Search"}
               </button>
-            </div>
-          )}
+            </form>
+            {error && (
+              <p role="alert" className="mt-3 text-sm font-medium text-accent">{error}</p>
+            )}
+          </div>
 
-          {!showSearch && (
-            <div className="mt-6 text-sm text-center">
-              <button
-                onClick={() => setShowSearch(true)}
-                className="font-semibold hover:underline transition-colors duration-200 text-white hover:text-yellow-300"
-              >
-                <span className="inline-flex items-center gap-1">🔍 <span>Search by city</span></span>
-              </button>
-            </div>
-          )}
-        </div>
+          <div className="p-5 sm:p-7">
+            {loading && !currentWeather ? (
+              <div className="py-16 text-center" role="status">
+                <span className="inline-block w-8 h-8 border-2 border-gray-300 border-t-accent rounded-full animate-spin" />
+                <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">Loading weather...</p>
+              </div>
+            ) : currentWeather ? (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
+                  <div>
+                    <p className="text-sm font-semibold text-accent">{weather?.description || "Current conditions"}</p>
+                    <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">{currentWeather.name}</h2>
+                    <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Updated for the selected location</p>
+                  </div>
+                  <div className="md:text-right">
+                    <p className="text-6xl sm:text-7xl font-bold tracking-tight text-gray-900 dark:text-white">
+                      {Math.round(temperature)}<span className="text-3xl align-top">&deg;C</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-px border bg-gray-200 dark:bg-gray-700 border-gray-200 dark:border-gray-700">
+                  <WeatherMetric label="Feels like" value={`${Math.round(currentWeather.main.feels_like)}°C`} />
+                  <WeatherMetric label="Humidity" value={`${currentWeather.main.humidity}%`} />
+                  <WeatherMetric label="Wind" value={`${Math.round(currentWeather.wind?.speed || 0)} m/s`} />
+                  <WeatherMetric label="Pressure" value={`${currentWeather.main.pressure} hPa`} />
+                </div>
+
+                {forecast.length > 0 && (
+                  <div className="mt-8">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="text-lg font-bold text-gray-900 dark:text-white">Three-day outlook</h3>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">Daily forecast</span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {forecast.map((item) => (
+                        <article key={item.dt} className="p-4 border-l-4 border-l-accent border-y border-r border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                          <p className="text-sm font-bold text-gray-900 dark:text-white">
+                            {new Date(item.dt_txt).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}
+                          </p>
+                          <p className="mt-1 text-xs capitalize text-gray-500 dark:text-gray-400">{item.weather?.[0]?.description}</p>
+                          <p className="mt-3 text-3xl font-bold text-gray-900 dark:text-white">{Math.round(item.main.temp)}&deg;C</p>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="py-16 text-center">
+                <svg className="w-12 h-12 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 15a4 4 0 004 4h10a4 4 0 004-4M7 15V7a5 5 0 0110 0v8" />
+                </svg>
+                <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">Search for a city to view weather.</p>
+              </div>
+            )}
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 };
+
+const WeatherMetric = ({ label, value }) => (
+  <div className="bg-white dark:bg-gray-900 p-4">
+    <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</p>
+    <p className="mt-1 text-base font-bold text-gray-900 dark:text-white">{value}</p>
+  </div>
+);
 
 export default WeatherPage;
