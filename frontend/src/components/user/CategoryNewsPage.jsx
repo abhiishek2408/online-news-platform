@@ -32,38 +32,36 @@ const NewsPage = () => {
   }
 
   return (
-    <div className={`min-h-screen py-10 px-2 sm:px-6 flex justify-center items-start transition-colors duration-300 ${darkMode ? 'bg-gray-900' : 'bg-gradient-to-br from-white via-purple-50 to-pink-100'}` }>
-      <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+    <div className={`min-h-screen py-6 px-2 sm:px-6 flex justify-center items-start transition-colors duration-300 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
+      <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-4 gap-5">
         {/* Main content */}
-        <main className={`lg:col-span-3 backdrop-blur-xl p-8 rounded-3xl border ring-1 shadow-none transition-colors duration-300 ${darkMode ? 'bg-gray-900/80 border-purple-800/60 ring-pink-900/40' : 'bg-white/80 border-purple-200/60 ring-pink-100/40'}` }>
-          <h1 className={`text-gray-900 dark:text-white text-3xl sm:text-4xl font-extrabold mb-8 text-center sm:text-left tracking-tight ${darkMode ? 'drop-shadow-lg' : ''}` }>
+        <main className={`lg:col-span-3 p-5 sm:p-6 border transition-colors duration-300 ${darkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'}`}>
+          <h1 className="text-gray-900 dark:text-white text-2xl sm:text-3xl font-bold mb-5 text-center sm:text-left tracking-tight">
             {keyword} News
           </h1>
 
           {loading ? (
             <div className="flex justify-center items-center min-h-[200px]">
-              <span className={`animate-spin rounded-full h-10 w-10 border-t-4 border-solid ${darkMode ? 'border-purple-700' : 'border-purple-400'}`}></span>
-              <span className={`ml-4 text-lg font-semibold ${darkMode ? 'text-purple-300' : 'text-purple-500'}`}>Loading...</span>
+              <span className="animate-spin rounded-full h-8 w-8 border-2 border-gray-300 border-t-accent"></span>
+              <span className="ml-3 text-base font-semibold text-gray-600 dark:text-gray-300">Loading...</span>
             </div>
           ) : articles.length === 0 ? (
             <p className={`text-center text-lg ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>No news found for "{keyword}".</p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {articles.map((article, idx) => (
                 <div
                   key={idx}
-                  className={`group bg-gradient-to-br border rounded-2xl p-5 flex flex-col shadow-none hover:scale-[1.03] hover:shadow-xl transition-all duration-300 cursor-pointer relative overflow-hidden ${darkMode ? 'from-gray-900 via-purple-900 to-pink-900 border-purple-800/60' : 'from-white via-purple-50 to-pink-50 border-purple-100/60'}`}
+                  className={`group border p-4 flex flex-col transition-colors duration-200 cursor-pointer relative overflow-hidden ${darkMode ? 'bg-gray-900 border-gray-700 hover:bg-gray-800' : 'bg-white border-gray-200 hover:bg-gray-50'}`}
                 >
-                  {/* Card Glow */}
-                  <div className="absolute -inset-1 bg-gradient-to-br from-purple-200/30 via-pink-200/20 to-yellow-100/10 blur-2xl opacity-60 group-hover:opacity-90 transition-all duration-300 z-0"></div>
                   {article.urlToImage && (
                     <img
                       src={article.urlToImage}
                       alt="news"
-                      className="w-full h-40 object-cover rounded-xl mb-4 border border-purple-100/40 z-10 relative"
+                      className="w-full h-40 object-cover mb-4 z-10 relative"
                     />
                   )}
-                  <h2 className={`font-bold text-base leading-snug line-clamp-2 mb-2 z-10 relative ${darkMode ? 'text-purple-200 drop-shadow-lg' : 'text-purple-800'}` }>
+                  <h2 className={`font-bold text-base leading-snug line-clamp-2 mb-2 z-10 relative ${darkMode ? 'text-white' : 'text-gray-900'}`}>
                     {article.title}
                   </h2>
                   <p className={`text-sm line-clamp-3 flex-grow z-10 relative ${darkMode ? 'text-gray-300' : 'text-gray-700'}` }>
@@ -73,7 +71,7 @@ const NewsPage = () => {
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`bg-accent hover:bg-accent-dark mt-4 inline-block text-center text-white text-sm font-bold px-5 py-2 rounded-full shadow-md z-10 relative transition-all duration-200 `}
+                    className="bg-accent hover:bg-accent-dark mt-4 inline-block text-center text-white text-sm font-bold px-4 py-2 rounded-sm z-10 relative transition-colors duration-200"
                   >
                     Read More
                   </a>
@@ -85,23 +83,23 @@ const NewsPage = () => {
 
         {/* Sidebar */}
         <aside className="lg:col-span-1 sticky top-4 transition-all duration-300 h-fit">
-          <div className={`rounded-3xl m-0 p-0 overflow-hidden border-0 shadow-xl backdrop-blur-xl transition-colors duration-300 ${darkMode ? 'bg-gradient-to-br from-gray-900/90 via-purple-900/80 to-pink-900/80' : 'bg-gradient-to-br from-white/90 via-purple-50/80 to-pink-100/80'}` }>
-            <div className={`p-6 flex flex-col items-center justify-center border-b bg-white/60 dark:bg-gray-900/60 transition-colors duration-300 ${darkMode ? 'border-gray-800 bg-gray-900/60' : 'border-gray-100 bg-white/60'}` }>
-              {/* Icon removed as per request */}
-              <h2 className={`text-gray-900 dark:text-white text-xl font-extrabold mb-0 text-center tracking-wide drop-shadow-sm ${darkMode ? 'drop-shadow-lg' : ''}` }>
-                Top Headlines
-              </h2>
+          <div className={`m-0 p-0 overflow-hidden border transition-colors duration-300 ${darkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'}`}>
+            <div className={`p-4 flex items-center gap-2 border-b ${darkMode ? 'border-gray-700' : 'border-gray-200'}`}>
+              <svg className="w-5 h-5 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+              <h2 className="text-gray-900 dark:text-white text-xl font-bold">Top Headlines</h2>
             </div>
-            <ul className={`text-sm space-y-3 list-none px-6 py-5 max-h-[600px] overflow-y-auto custom-scroll transition-colors duration-300 ${darkMode ? 'text-gray-200 bg-gray-900/80' : 'text-gray-700 bg-white/80'}` }>
+            <ul className={`text-sm space-y-2 list-none px-4 py-4 max-h-[600px] overflow-y-auto custom-scroll ${darkMode ? 'text-gray-200 bg-gray-900' : 'text-gray-700 bg-white'}`}>
               {articles.slice(0, 15).map((article, idx) => (
-                <li key={idx} className="leading-tight group">
+                <li key={idx} className="leading-tight">
                   <a
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`bg-accent hover:bg-accent-dark flex items-start gap-2 font-medium transition-all duration-200 rounded-lg px-2 py-1 hover:shadow-md `}
+                    className={`flex items-start gap-2 font-medium transition-colors duration-200 border-l-4 border-l-accent border-y border-r px-3 py-2 ${darkMode ? 'bg-gray-900 border-gray-700 hover:bg-gray-800' : 'bg-white border-gray-200 hover:bg-gray-50'}`}
                   >
-                    <span className={`inline-block w-6 h-6 flex-shrink-0 rounded-full text-xs font-bold flex items-center justify-center group-hover:bg-purple-200 group-hover:text-purple-800 transition-all duration-200 shadow-sm ${darkMode ? 'bg-gray-700 text-gray-300' : 'bg-gray-200 text-gray-600'}` }>
+                    <span className="inline-block w-6 h-6 flex-shrink-0 text-xs font-bold flex items-center justify-center bg-accent text-white">
                       {idx + 1}
                     </span>
                     <span className="line-clamp-2">
