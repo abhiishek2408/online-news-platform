@@ -60,9 +60,14 @@ const AllHighlightsPage = () => {
         </div>
         {/* Sidebar */}
         <div className={`w-full md:w-80 sticky top-0 h-screen p-6 rounded-3xl shadow-lg flex flex-col transition-colors duration-300 ${darkMode ? 'bg-gray-900 border-purple-800' : 'bg-purple-50 border-purple-100'}` }>
-          <div className="mb-4">
-            <h2 className={`text-gray-900 dark:text-white text-xl font-extrabold ${darkMode ? 'drop-shadow-lg' : ''}`}>Recent Headlines</h2>
-            <p className={`text-xs mt-0.5 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Latest breaking news</p>
+          <div className="mb-4 flex items-center gap-2">
+            <svg className="w-5 h-5 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+            </svg>
+            <div>
+              <h2 className="text-gray-900 dark:text-white text-xl font-bold">Recent Headlines</h2>
+              <p className={`text-xs mt-0.5 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Latest breaking news</p>
+            </div>
           </div>
           <div className="flex-1 overflow-y-auto custom-scroll">
             <RecentHeadlines hideTitle={true} hideViewAll={true} />
@@ -71,12 +76,11 @@ const AllHighlightsPage = () => {
           <div className="mt-5">
             <a
               href="/user/dashboard/all-headlines"
-              className={`bg-accent hover:bg-accent-dark group/btn flex items-center justify-center gap-2 w-full px-4 py-2.5 text-white font-bold text-sm rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 overflow-hidden relative `}
+              className={`group flex items-center justify-between w-full px-4 py-3 border-l-4 border-l-accent border-y border-r text-sm font-semibold transition-colors duration-200 ${darkMode ? 'bg-gray-900 border-gray-700 text-gray-200 hover:bg-gray-800' : 'bg-white border-gray-200 text-gray-800 hover:bg-gray-50'}`}
             >
-              <div className="absolute inset-0 w-1/2 h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover/btn:translate-x-[200%] transition-transform duration-700"></div>
-              <span className="relative z-10">View All Headlines</span>
+              <span>View All Headlines</span>
               <svg 
-                className="relative z-10 w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform duration-300" 
+                className="w-4 h-4 text-accent transform group-hover:translate-x-1 transition-transform duration-200"
                 fill="none" 
                 stroke="currentColor" 
                 viewBox="0 0 24 24"
