@@ -13,11 +13,8 @@ const Poll = () => {
       const data = await res.json();
       const alreadyVoted = localStorage.getItem(`voted_poll_${data._id}`);
       setVoted(!!alreadyVoted);
-      // Simulate 4s delay
-      setTimeout(() => {
-        setPoll(data);
-        setLoading(false);
-      }, 4000);
+      setPoll(data);
+      setLoading(false);
     } catch (error) {
       console.error('Error fetching poll:', error);
       setLoading(false);
@@ -50,7 +47,7 @@ const Poll = () => {
   const getTotalVotes = () => poll?.votes.reduce((sum, v) => sum + v, 0) || 0;
 
   return (
-    <div className={`p-4 mt-4 rounded-md border max-w-md min-h-[280px] ${loading ? 'animate-pulse' : ''} ${darkMode ? 'bg-gray-800 border-gray-700 text-white' : 'bg-gray-50 border-gray-200 text-gray-900'}`}>
+    <div className={`p-4 mt-2 border max-w-md ${loading ? 'animate-pulse' : ''} ${darkMode ? 'bg-gray-900 border-gray-700 text-white' : 'bg-white border-gray-200 text-gray-900'}`}>
       {loading ? (
         <>
           <div className="h-5 w-32 bg-gray-300 rounded mb-4"></div>
@@ -73,14 +70,18 @@ const Poll = () => {
         </>
       ) : (
         <>
-          <h2 className={`text-lg font-bold mb-2 flex items-center ${darkMode ? 'text-white' : 'text-gray-800'}`}>
-            <i className={`fas fa-poll-h mr-2 ${darkMode ? 'text-purple-400' : 'text-purple-600'}`}></i> Poll
-          </h2>
+          <div className={`flex items-center gap-2 pb-3 mb-3 border-b ${darkMode ? 'border-gray-700' : 'border-gray-200'}`}>
+            <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6m4 6V5m4 14v-9m4 9H3" />
+            </svg>
+            <h2 className="text-xl font-bold">Community Poll</h2>
+          </div>
 
-          <div className={`border rounded-md p-3 text-sm ${darkMode ? 'bg-gray-900 border-gray-700 text-white' : 'bg-white border-gray-200 text-gray-900'}`}> 
-            <h2 className={`text-base font-semibold mb-3 ${darkMode ? 'text-purple-200' : ''}`}>
+          <div className="text-sm">
+            <p className={`text-xs font-semibold uppercase tracking-wide mb-2 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Today's question</p>
+            <h3 className="text-base font-bold leading-snug mb-4">
               {poll?.pollQuestion}
-            </h2>
+            </h3>
 
             {!voted ? (
               <div className="space-y-2">
@@ -89,9 +90,17 @@ const Poll = () => {
                     <button
                       key={idx}
                       onClick={() => vote(idx)}
-                      className={`block w-full font-medium px-4 py-2 rounded ${darkMode ? 'bg-purple-900 hover:bg-purple-800 text-purple-200' : 'bg-purple-100 hover:bg-purple-200 text-purple-800'}`}
+                      className={`group flex items-center justify-between w-full px-3 py-2.5 border text-left font-medium transition-colors duration-200 ${darkMode ? 'border-gray-700 hover:border-accent hover:bg-gray-800' : 'border-gray-200 hover:border-accent hover:bg-red-50'}`}
                     >
-                      {option}
+                      <span className="flex items-center gap-3">
+                        <span className={`flex items-center justify-center w-6 h-6 text-xs font-bold border ${darkMode ? 'border-gray-600 text-gray-300' : 'border-gray-300 text-gray-600'}`}>
+                          {String.fromCharCode(65 + idx)}
+                        </span>
+                        {option}
+                      </span>
+                      <svg className="w-4 h-4 text-accent opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
                     </button>
                   ))
                 ) : (
@@ -99,8 +108,11 @@ const Poll = () => {
                 )}
               </div>
             ) : (
-              <div className="mt-5 border-t pt-3">
-                <h3 className={`font-semibold mb-1 text-sm ${darkMode ? 'text-purple-200' : 'text-gray-700'}`}>Results:</h3>
+              <div className={`mt-4 pt-4 border-t ${darkMode ? 'border-gray-700' : 'border-gray-200'}`}>
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="font-bold">Poll results</h3>
+                  <span className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>{getTotalVotes()} votes</span>
+                </div>
                 <ul className={`space-y-3 text-xs ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
                   {Array.isArray(poll.options) && poll.options.length > 0 ? (
                     poll.options.map((option, idx) => {
@@ -109,16 +121,17 @@ const Poll = () => {
                       const percent = totalVotes === 0 ? 0 : ((votes / totalVotes) * 100).toFixed(1);
                       return (
                         <li key={idx}>
-                          <div className={`mb-1 font-medium ${darkMode ? 'text-red-300' : 'text-red-800'}`}>{option}</div>
-                          <div className={`w-full rounded-full h-4 ${darkMode ? 'bg-gray-700' : 'bg-gray-200'}`}>
-                            <div
-                              className={`h-4 rounded-full text-xs text-center ${darkMode ? 'bg-purple-800 text-purple-100' : 'bg-purple-600 text-white'}`}
-                              style={{ width: `${percent}%` }}
-                            >
-                              {percent}%
-                            </div>
+                          <div className="flex items-center justify-between mb-1">
+                            <span className={`font-medium ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}>{option}</span>
+                            <span className="font-bold">{percent}%</span>
                           </div>
-                          <div className={`text-sm mt-1 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{votes} vote{votes !== 1 ? 's' : ''}</div>
+                          <div className={`w-full h-2 ${darkMode ? 'bg-gray-700' : 'bg-gray-200'}`}>
+                            <div
+                              className="h-2 bg-accent"
+                              style={{ width: `${percent}%` }}
+                            />
+                          </div>
+                          <div className={`text-xs mt-1 ${darkMode ? 'text-gray-500' : 'text-gray-500'}`}>{votes} vote{votes !== 1 ? 's' : ''}</div>
                         </li>
                       );
                     })
